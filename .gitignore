@@ -1,0 +1,23 @@
+# Só entra no repositório o que está listado abaixo; o resto da pasta (versões antigas, pareceres, rascunhos) fica fora.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/R/
+!/data/
+!/outputs/
+!/nota/
+!/comunidade/
+
+# compilação do LaTeX e saídas derivadas do texto
+nota/*.aux
+nota/*.log
+nota/*.fls
+nota/*.fdb_latexmk
+nota/*.out
+nota/*.xdv
+nota/*.synctex.gz
+nota/build.log
+comunidade/*.html
+comunidade/*.zip
+outputs/*.log

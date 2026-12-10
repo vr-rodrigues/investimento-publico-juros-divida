@@ -1,0 +1,7 @@
+parametro,valor,fonte
+w_S,0.5714,"BCB, Estatísticas fiscais nov/2026, Tabela 21: DBGG por indexador, out/2026, Selic (LFT, compromissadas, dívida bancária)"
+w_P,0.1984,"BCB, idem: índices de preços (IPCA 19,03 + outros)"
+w_F,0.1757,"BCB, idem: prefixados"
+w_R,0.1984,"cupom real dos títulos atrelados a índices de preços (mesma fatia de w_P)"
+nu_F,0.28,"Tesouro, RMD out/2026, Tab. 3.1-3.3: prefixados vencendo em 12 meses (29,17% de R$ 1.900,64 bi) / estoque prefixado (21,59% de R$ 9.139,10 bi)"
+nu_R,0.11,"Tesouro, RMD out/2026: atrelados a preços vencendo em 12 meses (13,04% de R$ 1.900,64 bi) / estoque (24,43% de R$ 9.139,10 bi)"

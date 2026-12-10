@@ -145,7 +145,7 @@ wf <- function(v, d, title, rotulos) {
   mtext(title, side = 3, adj = 0, line = 0.9, cex = 0.78, font = 2, col = ink)
   mtext("p.p. do PIB, diferença para a projeção do Tesouro", side = 3, adj = 0, line = 0.05, cex = 0.62, col = ink2)
 }
-# a impressão digital do CSV usado fica em outputs/, para R/08 saber se a figura é desta rodada de R/04
+# impressão digital do CSV usado, para conferir depois se a figura está em dia com outputs/decomposicao_A_G.csv
 writeLines(unname(tools::md5sum("outputs/decomposicao_A_G.csv")), "outputs/fig_decomposicao_fonte.md5")
 png("nota/figures/fig_decomposicao.png", width = 2400, height = 880, res = 300)
 layout(matrix(1:2, 1), widths = c(1.42, 1))

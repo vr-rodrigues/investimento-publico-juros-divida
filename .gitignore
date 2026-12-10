@@ -1,4 +1,5 @@
-# Só entra no repositório o que está listado abaixo; o resto da pasta (versões antigas, pareceres, rascunhos) fica fora.
+# Só entra no repositório o que está listado abaixo: código, dados, resultados, README, licença e a nota em PDF.
+# O resto da pasta (fontes da nota em LaTeX, texto para a comunidade, versões antigas, pareceres, rascunhos) fica fora.
 /*
 !/.gitignore
 !/README.md
@@ -7,17 +8,13 @@
 !/data/
 !/outputs/
 !/nota/
-!/comunidade/
 
-# compilação do LaTeX e saídas derivadas do texto
-nota/*.aux
-nota/*.log
-nota/*.fls
-nota/*.fdb_latexmk
-nota/*.out
-nota/*.xdv
-nota/*.synctex.gz
-nota/build.log
-comunidade/*.html
-comunidade/*.zip
+# da nota, só o PDF
+/nota/*
+!/nota/main.pdf
+
+# scripts do texto para a comunidade e saídas que só ele usa
+/R/07_mapa.R
+/R/08_comunidade.R
+/outputs/fig_decomposicao_fonte.md5
 outputs/*.log

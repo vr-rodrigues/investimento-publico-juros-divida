@@ -19,7 +19,7 @@ Na pasta raiz do repositório:
 Rscript R/01_dados_rpf.R     # lê o anexo do RPF 2026/1 e grava outputs/base_rpf_2026_1.csv
 Rscript R/02_replica_npe.R   # reproduz as Tabelas 1 a 3 da NPE 93 (outputs/replica_*)
 Rscript R/03_calibra.R       # calibra a inflação e a Selic (outputs/calibracao_*.csv)
-Rscript R/04_cenarios.R      # aninhamento, cenários, grade do multiplicador e sensibilidade (outputs/)
+Rscript R/04_cenarios.R      # aninhamento, cenários, grade do multiplicador, sensibilidade e decomposição da Figura 4 (outputs/)
 Rscript R/05_figuras.R       # figuras da nota (nota/figures/)
 Rscript R/06_tabelas.R       # tabelas e números da nota (nota/tabelas/, nota/numeros.tex)
 Rscript R/07_mapa.R          # opcional: Figura 1 da nota em imagem (comunidade/figuras/)

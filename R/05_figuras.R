@@ -117,4 +117,41 @@ par(mar = c(0, 0, 0, 0)); plot.new()
 legend("center", ncol = 2, bty = "n", cex = 0.74, text.col = ink, seg.len = 2.2, x.intersp = 0.6,
        legend = c("Conta da nota (juros e inflação fixos)", klab), col = c(col[["A"]], seqc), lwd = 2)
 dev.off()
+
+# ---- decomposição: da conta da nota ao modelo completo, uma hipótese de cada vez (teto de 4%), 2030 e 2036
+dc <- read.csv("outputs/decomposicao_A_G.csv")
+mu_pl <- read.csv("data/parametros_extras.csv"); mu_pl <- mu_pl$valor[mu_pl$parametro == "mu_pleno"]
+rot_dc <- c(nota = "Conta da nota", multiplicador = sprintf("Multiplicador de 2,4 para %s", num(mu_pl, 1)), inflacao = "Inflação",
+            juros = "Reação da Selic e do câmbio", premio = "Prêmio de risco", capital = "Capital público", modelo_novo = "Modelo novo, pleno emprego")
+stopifnot(identical(dc$passo, names(rot_dc)))
+cor_dc <- c(col[["A"]], rep("#a3a29d", 5), col[["G"]])   # totais nas cores da Figura 3; passos em cinza
+wf <- function(v, d, title, rotulos) {
+  n <- length(v); ini <- fim <- numeric(n); ini[1] <- 0; fim[1] <- v[1]
+  for (k in 2:(n - 1)) { ini[k] <- fim[k - 1]; fim[k] <- ini[k] + v[k] }
+  ini[n] <- 0; fim[n] <- v[n]; stopifnot(abs(fim[n - 1] - v[n]) < 1e-9)   # os passos somam a diferença entre os totais
+  lab <- ifelse(seq_len(n) %in% c(1, n), sapply(v, num, d = d),
+                paste0(ifelse(v >= 0, "+", ""), sapply(v, num, d = d)))
+  xr <- range(c(0, ini, fim)); pad <- 0.2 * diff(xr); xr <- xr + c(-pad, pad); tk <- pretty(xr, n = 4)
+  y <- n:1; h <- 0.3
+  plot(NA, xlim = xr, ylim = c(0.4, n + 0.6), axes = FALSE, xlab = "", ylab = "", yaxs = "i")
+  abline(v = tk, col = rule, lwd = 0.8); abline(v = 0, col = gray, lwd = 1.2)
+  for (k in 1:(n - 1)) segments(fim[k], y[k] - h, fim[k], y[k + 1] + h, col = gray, lwd = 0.8, lty = 3)   # ligação entre passos
+  rect(pmin(ini, fim), y - h, pmax(ini, fim), y + h, col = cor_dc, border = NA)
+  dir <- ifelse(fim >= ini, 1, -1); dir[c(1, n)] <- ifelse(v[c(1, n)] >= 0, 1, -1)
+  text(fim, y, lab, pos = ifelse(dir > 0, 4, 2), offset = 0.3, cex = 0.72, col = ink)   # rótulo fora da ponta da barra
+  axis(1, at = tk, labels = sapply(tk, num, d = if (all(abs(tk - round(tk)) < 1e-9)) 0 else 1),
+       col = NA, col.ticks = rule, col.axis = ink2, cex.axis = 0.78)
+  if (rotulos) mtext(rot_dc, side = 2, at = y, las = 1, line = 0.4, cex = 0.66, col = ink)
+  mtext(title, side = 3, adj = 0, line = 0.9, cex = 0.78, font = 2, col = ink)
+  mtext("p.p. do PIB, diferença para a projeção do Tesouro", side = 3, adj = 0, line = 0.05, cex = 0.62, col = ink2)
+}
+# a impressão digital do CSV usado fica em outputs/, para R/08 saber se a figura é desta rodada de R/04
+writeLines(unname(tools::md5sum("outputs/decomposicao_A_G.csv")), "outputs/fig_decomposicao_fonte.md5")
+png("nota/figures/fig_decomposicao.png", width = 2400, height = 880, res = 300)
+layout(matrix(1:2, 1), widths = c(1.42, 1))
+par(mar = c(2.2, 11.5, 2.8, 1.2), family = "sans")
+wf(dc$d_2030, 2, "A. Dívida em 2030", TRUE)
+par(mar = c(2.2, 1.2, 2.8, 1.2))
+wf(dc$d_2036, 1, "B. Dívida em 2036", FALSE)
+dev.off()
 cat("figuras gravadas\n")

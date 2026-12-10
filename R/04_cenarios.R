@@ -103,6 +103,56 @@ dec <- do.call(rbind, lapply(names(dec_specs), function(nm) { o <- run(dec_specs
 print(dec, digits = 3)
 write.csv(dec, "outputs/decomposicao_D_E.csv", row.names = FALSE)
 
+# decomposição de A (conta da nota) para G (modelo completo), teto de 4%: uma hipótese de cada vez, na ordem da Tabela 1
+# (multiplicador; inflação com a Selic parada; reação da Selic e do câmbio; prêmio; capital). O bloco da dívida (composição e
+# erosão) fica ligado em todos os passos: sem inflação, juros e prêmio, ele não muda nada. Para ver o peso da ordem, as mesmas
+# contas em todas as 60 ordens que põem a inflação antes da reação da Selic (a regra só reage à inflação esperada; sem ela, a barra da Selic é zero).
+dec_fat <- list(multiplicador = pleno,
+                inflacao = macro_bcb[c("rho_h", "sigma", "omega", "a_e", "a_pi", "kappa", "kappa_q")],
+                juros = macro_bcb[c("rule", "rho_i", "phi", "delta_q")], premio = premio, capital = capital)
+stopifnot(setequal(c(names(dec_fat$inflacao), names(dec_fat$juros)), names(macro_bcb)),
+          !length(intersect(names(dec_fat$inflacao), names(dec_fat$juros))))   # partição: cada parâmetro num passo só
+nf <- names(dec_fat)
+dsub <- unlist(lapply(0:length(nf), function(k) combn(nf, k, simplify = FALSE)), recursive = FALSE)
+dkey <- sapply(dsub, function(s) paste(sort(s), collapse = "+"))
+dval <- lapply(dsub, function(s) { o <- run(do.call(mk, c(list(divida), dec_fat[s])), 0.04)
+  c(100 * (o$b[o$ano == 2030] - rb(2030)), 100 * (o$b[o$ano == 2036] - rb(2036))) })
+dv <- function(s) dval[[match(paste(sort(s), collapse = "+"), dkey)]]
+passos <- function(ord) { S <- character(); prev <- dv(S); r <- matrix(NA, length(nf), 2, dimnames = list(nf, NULL))
+  for (k in ord) { S <- c(S, k); cur <- dv(S); r[k, ] <- cur - prev; prev <- cur }; r }
+tg <- function(cn, v) tab[tab$cenario == cn & tab$teto == 0.04, v]
+nat <- passos(nf)
+# os pontos intermediários da ordem da Tabela 1 são os cenários D, E, F e G
+cum <- sweep(apply(nat, 2, cumsum), 2, dv(character()), "+")
+stopifnot(abs(dv(character()) - c(tg("A", "d_divida"), tg("A", "d_divida_2036"))) < 1e-9,
+          abs(cum["multiplicador", ] - c(tg("D", "d_divida"), tg("D", "d_divida_2036"))) < 1e-9,
+          abs(cum["juros", ] - c(tg("E", "d_divida"), tg("E", "d_divida_2036"))) < 1e-9,
+          abs(cum["premio", ] - c(tg("F", "d_divida"), tg("F", "d_divida_2036"))) < 1e-9,
+          abs(cum["capital", ] - c(tg("G", "d_divida"), tg("G", "d_divida_2036"))) < 1e-9)
+perm <- function(x) if (length(x) <= 1) list(x) else do.call(c, lapply(seq_along(x), function(i) lapply(perm(x[-i]), function(p) c(x[i], p))))
+ords <- Filter(function(o) which(o == "inflacao") < which(o == "juros"), perm(nf)); stopifnot(length(ords) == 60L)
+todas <- lapply(ords, passos)
+rng <- function(j, f) sapply(nf, function(k) f(sapply(todas, function(r) r[k, j])))
+dag <- data.frame(passo = c("nota", nf, "modelo_novo"),
+                  d_2030 = c(tg("A", "d_divida"), nat[, 1], tg("G", "d_divida")),
+                  d_2036 = c(tg("A", "d_divida_2036"), nat[, 2], tg("G", "d_divida_2036")),
+                  min_2030 = c(NA, rng(1, min), NA), max_2030 = c(NA, rng(1, max), NA),
+                  min_2036 = c(NA, rng(2, min), NA), max_2036 = c(NA, rng(2, max), NA))
+# o texto diz que, em outra ordem, só o prêmio pode mudar de sinal
+fixo <- c(multiplicador = 1, inflacao = -1, juros = 1, capital = -1)
+stopifnot(all(sapply(names(fixo), function(k) all(sign(c(rng(1, min)[[k]], rng(1, max)[[k]], rng(2, min)[[k]], rng(2, max)[[k]])) == fixo[[k]]))),
+          all(sapply(todas, function(r) all(r["inflacao", ] + r["juros", ] < 0))),   # e que a Selic devolve só parte do que a inflação tira
+          rng(1, min)[["premio"]] < 0, rng(1, max)[["premio"]] > 0, rng(2, min)[["premio"]] < 0, rng(2, max)[["premio"]] > 0)  # o prêmio muda de sinal
+# "o efeito da inflação e o da Selic crescem com o multiplicador": os mesmos passos, com prêmio e capital iguais, com multiplicador 2,4 e 0,6
+for (outros in list(character(), "premio", "capital", c("premio", "capital"))) {
+  com <- function(s) dv(c(outros, s))
+  infl06 <- com(c("multiplicador", "inflacao")) - com("multiplicador"); infl24 <- com("inflacao") - com(character())
+  sel06 <- com(c("multiplicador", "inflacao", "juros")) - com(c("multiplicador", "inflacao")); sel24 <- com(c("inflacao", "juros")) - com("inflacao")
+  stopifnot(all(abs(infl24) > abs(infl06)), all(abs(sel24) > abs(sel06)))
+}
+print(dag, digits = 3)
+write.csv(dag, "outputs/decomposicao_A_G.csv", row.names = FALSE)
+
 # repasse do desvio do IPCA ao deflator do PIB (1 no caso central) e erosão sem efeito na demanda (ero_dem = 0), cenários B e G
 rep_d <- do.call(rbind, lapply(c("B", "G"), function(nm) do.call(rbind, lapply(list(c(1, 1), c(0.5, 1), c(0, 1), c(1, 0)), function(v) {
   pd <- v[1]; ed <- v[2]; o <- run(mk(specs[[nm]], list(pass_d = pd, ero_dem = ed)), 0.04)

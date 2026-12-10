@@ -15,6 +15,15 @@ px <- read.csv("data/parametros_extras.csv"); px <- setNames(px$valor, px$parame
 gr <- read.csv("outputs/grade_mu_kappa.csv"); base <- read.csv("outputs/base_rpf_2026_1.csv")
 paths <- read.csv("outputs/cenarios_trajetorias.csv")
 rpd <- read.csv("outputs/sensibilidade_repasse.csv"); dfl <- read.csv("outputs/replica_deflator_pib.csv")
+dag <- read.csv("outputs/decomposicao_A_G.csv")
+# frases da nota sobre a Figura 4: o multiplicador sozinho põe mais que a diferença inteira; a Selic devolve só parte da inflação
+dk <- function(k) dag$d_2036[dag$passo == k]
+stopifnot(dk("multiplicador") > dk("modelo_novo") - dk("nota"), dk("inflacao") < 0, dk("juros") > 0, dk("juros") < -dk("inflacao"),
+          abs(sum(dag$d_2036[!dag$passo %in% c("nota", "modelo_novo")]) - (dk("modelo_novo") - dk("nota"))) < 1e-9,
+          abs(dk("nota") - tab$d_divida_2036[tab$cenario == "A" & tab$teto == 0.04]) < 1e-9,   # mesma rodada de R/04 que os cenários
+          abs(dk("modelo_novo") - tab$d_divida_2036[tab$cenario == "G" & tab$teto == 0.04]) < 1e-9,
+          abs(dag$d_2030[dag$passo == "nota"] - tab$d_divida[tab$cenario == "A" & tab$teto == 0.04]) < 1e-9,
+          abs(dag$d_2030[dag$passo == "modelo_novo"] - tab$d_divida[tab$cenario == "G" & tab$teto == 0.04]) < 1e-9)
 source("R/npe_model.R"); Bn <- base_npe(base)
 # receita líquida / PIB efetiva na conta da nota (receita pelo IPCA, PIB pelo deflator), 2030
 tau30 <- with(Bn, T_ipca[ano == 2030] / Y[ano == 2030])
@@ -228,9 +237,13 @@ mac <- list(
   DeflAcima = dfl$ano_divida_acima[dfl$teto == 0.04], DeflDiv36T = fp(dfl$d_divida_2036[dfl$teto == 0.03], 1),
   EMult36Q = f(g("E", 0.04, "mult_2036")),
   GIpca36Q = fp(g("G", 0.04, "ipca_2036"), 1), GSelic36Q = fp(g("G", 0.04, "selic_2036"), 1),
-  GIpca30Q = fp(g("G", 0.04, "ipca_2030"), 1))
+  GIpca30Q = fp(g("G", 0.04, "ipca_2030"), 1),
+  # Figura 4: da conta da nota ao modelo completo, uma hipótese de cada vez (teto de 4%, 2036)
+  DagMult36 = fp(dag$d_2036[dag$passo == "multiplicador"], 1), DagInfl36 = fp(dag$d_2036[dag$passo == "inflacao"], 1),
+  DagSelic36 = fp(dag$d_2036[dag$passo == "juros"], 1))
 mv <- sapply(mac, as.character)
 sg <- grepl("^(\\+|\\$-\\$)", mv)  # versões sem sinal, para o texto corrido (\N<nome>Abs)
+stopifnot(!anyDuplicated(c(names(mv), paste0(names(mv)[sg], "Abs"))))  # um nome definido duas vezes faria a última definição valer no LaTeX
 # no texto: \N{GDiv36Q}; nomes com dígitos pedem \csname. Número indefinido sai em negrito e gera aviso.
 writeLines(c("% Gerado por R/06_tabelas.R. Não edite à mão.",
              "\\providecommand{\\N}[1]{\\ifcsname num-#1\\endcsname\\csname num-#1\\endcsname\\else\\textbf{??#1??}\\PackageWarning{numeros}{Numero indefinido: #1}\\fi}",

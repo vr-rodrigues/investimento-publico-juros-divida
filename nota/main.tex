@@ -157,7 +157,7 @@ Reproduzi a conta com o anexo do RPF 2026/1 (Tesouro Nacional, 2026a): nas \N{Re
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.74\linewidth]{fig_aninhamento.png}
+\includegraphics[width=0.7\linewidth]{fig_aninhamento.png}
 \caption{\textbf{Figura 2.} A conta da nota como caso particular do modelo novo, teto de 4\%, 2026--2030}
 \nota{Nota: Publicado na nota: Cenário 2 da NPE 93; 2030 das tabelas, 2027 a 2029 lidos dos gráficos (precisão de 0,01 a 0,02 ponto). Modelo novo com os parâmetros da nota: multiplicador 2,4, juros e inflação do RPF, sem prêmio de risco e sem efeito do capital público no PIB.\\
 Fonte: elaboração própria, com dados do RPF 2026/1 (Tesouro Nacional, 2026a) e de Brenck, Klein e Stumm (2026).}
@@ -178,19 +178,29 @@ Fonte: elaboração própria, com dados do RPF 2026/1 (Tesouro Nacional, 2026a).
 
 Mantida a regra até 2036, a conta da própria nota põe a dívida acima da do Tesouro a partir de \N{NotaAcimaQ}, nos dois tetos (Tabela 1 e Figura 3). O PIB de 2036 ainda está \N{NotaPIB36Q}\% acima do projetado, mas as pioras do primário acumuladas já pesam mais do que o denominador maior.
 
-Com multiplicador 0,6, a dívida fica acima da do Tesouro em todos os anos. Quando juros e inflação respondem, a diferença diminui um pouco: a inflação extra infla o PIB nominal e baixa o juro real, e a reação do Banco Central devolve só parte desse ganho. No modelo completo, o IPCA de 2036 fica \N{GIpca36QAbs} ponto acima do projetado e a Selic, \N{GSelic36QAbs} ponto acima. O prêmio de risco fica \N{GPremioQ} pontos-base acima do RPF em 2036, e o capital público mais que dobra o ganho de PIB desse ano, o que tira \N{CapGanho36} ponto da dívida. O multiplicador efetivo, já com a reação do Banco Central, fica em \N{GMultQ} até 2030, dentro da faixa das estimativas empíricas.
-
-Para a dívida de 2036 igualar a do Tesouro, o multiplicador teria de ser de \N{NeutroNota36} na conta da nota. No modelo novo, sem prêmio e sem capital, bastaria \N{NeutroBCB36}, porque a inflação corrói parte da dívida, mas o IPCA de 2036 ficaria \N{NeutroBCBIpca36Abs} pontos acima do projetado. Os dois limiares ficam muito acima do que se mede em economias sem folga. Nenhuma das 12 variantes de sensibilidade que testei põe a dívida de 2036 abaixo da do Tesouro; com multiplicador 1,2, ela ainda termina \N{SMu12Div36Abs} pontos acima no teto de 4\%.
-
-Se o multiplicador fosse mesmo 2,4, juros e inflação endógenos baixariam a dívida de 2030 para \N{BDivQAbs} ponto abaixo da do Tesouro, com o IPCA \N{BIpcaQAbs} ponto acima do projetado; em 2036, conforme as hipóteses sobre a corrosão do limite e o deflator do PIB, a diferença vai de \N{BMinDiv36Abs} pontos abaixo a \N{BMaxDiv36Abs} pontos acima.
-
 \begin{figure}[tbp]
 \centering
-\includegraphics[width=0.82\linewidth]{fig_divida.png}
+\includegraphics[width=0.78\linewidth]{fig_divida.png}
 \caption{\textbf{Figura 3.} Dívida e crescimento do PIB, teto de 4\%, 2026--2036}
 \nota{Nota: Regra atual: projeção do Tesouro com a regra fiscal em vigor (cenário de referência do RPF 2026/1). Modelo novo, pleno emprego: última linha da Tabela 1. Área sombreada: anos depois de 2030, fora do horizonte da nota.\\
 Fonte: elaboração própria, com dados do RPF 2026/1 (Tesouro Nacional, 2026a).}
 \end{figure}
+
+Com multiplicador 0,6, a dívida fica acima da do Tesouro em todos os anos. Quando juros e inflação respondem, a diferença diminui um pouco: a inflação extra infla o PIB nominal e baixa o juro real, e a reação do Banco Central devolve só parte desse ganho. No modelo completo, o IPCA de 2036 fica \N{GIpca36QAbs} ponto acima do projetado e a Selic, \N{GSelic36QAbs} ponto acima. O prêmio de risco fica \N{GPremioQ} pontos-base acima do RPF em 2036, e o capital público mais que dobra o ganho de PIB desse ano, o que tira \N{CapGanho36} ponto da dívida. O multiplicador efetivo, já com a reação do Banco Central, fica em \N{GMultQ} até 2030, dentro da faixa das estimativas empíricas.
+
+A Figura 4 separa a diferença entre a conta da nota e o modelo completo, trocando uma hipótese de cada vez, na ordem da Tabela 1. Sozinho, o multiplicador menor põe \N{DagMult36Abs} pontos na dívida de 2036, mais do que tudo o que separa os dois modelos (de \N{ADiv36QAbs} para \N{GDiv36QAbs} pontos acima do Tesouro). A inflação tira \N{DagInfl36Abs} pontos, e a reação da Selic devolve \N{DagSelic36Abs}. Nas 60 ordens que põem a Selic depois da inflação, porque a regra da Selic só se move com a inflação esperada, as barras mudam de tamanho (inflação e Selic pesam mais com multiplicador maior), mas só a do prêmio, pequena, muda de sinal.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.78\linewidth]{fig_decomposicao.png}
+\caption{\textbf{Figura 4.} Da conta da nota ao modelo novo: o peso de cada hipótese na dívida, teto de 4\%}
+\nota{Nota: diferença da dívida bruta para a projeção do Tesouro, em pontos percentuais do PIB. Cada barra cinza troca uma hipótese, nesta ordem: multiplicador de 2,4 para \N{MuPleno}; inflação que reage à demanda, com a Selic na trajetória do Tesouro (inclui a perda real do limite e o efeito no deflator e na dívida atrelada a índices de preços); reação da Selic e do câmbio; prêmio de risco; capital público. As barras cinza somam a diferença entre as coloridas. Os dois painéis têm escalas diferentes.\\
+Fonte: elaboração própria, com dados do RPF 2026/1 (Tesouro Nacional, 2026a).}
+\end{figure}
+
+Para a dívida de 2036 igualar a do Tesouro, o multiplicador teria de ser de \N{NeutroNota36} na conta da nota. No modelo novo, sem prêmio e sem capital, bastaria \N{NeutroBCB36}, porque a inflação corrói parte da dívida, mas o IPCA de 2036 ficaria \N{NeutroBCBIpca36Abs} pontos acima do projetado. Os dois limiares ficam muito acima do que se mede em economias sem folga. Nenhuma das 12 variantes de sensibilidade que testei põe a dívida de 2036 abaixo da do Tesouro; com multiplicador 1,2, ela ainda termina \N{SMu12Div36Abs} pontos acima no teto de 4\%.
+
+Se o multiplicador fosse mesmo 2,4, juros e inflação endógenos baixariam a dívida de 2030 para \N{BDivQAbs} ponto abaixo da do Tesouro, com o IPCA \N{BIpcaQAbs} ponto acima do projetado; em 2036, conforme as hipóteses sobre a corrosão do limite e o deflator do PIB, a diferença vai de \N{BMinDiv36Abs} pontos abaixo a \N{BMaxDiv36Abs} pontos acima.
 
 \section{O que fica de pé}
 
@@ -234,6 +244,5 @@ Tesouro Nacional (2026b). \emph{Relatório Mensal da Dívida Pública Federal}, 
 
 \end{multicols}
 \endgroup
-
 
 \end{document}

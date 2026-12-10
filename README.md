@@ -6,12 +6,12 @@ A Nota de Política Econômica nº 93 do Made/USP (Brenck, Klein e Stumm, 2026) 
 
 ## Nota e texto
 
-- `nota/main.pdf`: a nota, com a fonte em `nota/main.tex` (compile com XeLaTeX).
-- `comunidade/texto_comunidade.md`: o texto para a comunidade, com as equações do modelo em `comunidade/equacoes/`.
+- `nota/main.pdf`: a nota, com as equações do modelo e a fonte em `nota/main.tex` (compile com XeLaTeX).
+- `comunidade/texto_comunidade.md`: o texto para a comunidade, com as figuras da nota em `comunidade/figuras/`.
 
 ## Reprodução
 
-Requisitos: R (rodei com a versão 4.5.2) e o pacote `openxlsx`. Para compilar a nota, uma distribuição LaTeX com XeLaTeX e `latexmk`. Opcionais: XeLaTeX com a classe `standalone` e Poppler (`pdftoppm`), para as imagens das equações; pandoc e o pacote `zip`, para as versões HTML e ZIP do texto, que só são geradas se estiverem instalados.
+Requisitos: R (rodei com a versão 4.5.2) e o pacote `openxlsx`. Para compilar a nota, uma distribuição LaTeX com XeLaTeX e `latexmk`. Opcionais: XeLaTeX com a classe `standalone` e Poppler (`pdftoppm`), para a imagem da Figura 1 usada no texto; pandoc e o pacote `zip`, para as versões HTML e ZIP do texto, que só são geradas se estiverem instalados.
 
 Na pasta raiz do repositório:
 
@@ -22,8 +22,8 @@ Rscript R/03_calibra.R       # calibra a inflação e a Selic (outputs/calibraca
 Rscript R/04_cenarios.R      # aninhamento, cenários, grade do multiplicador e sensibilidade (outputs/)
 Rscript R/05_figuras.R       # figuras da nota (nota/figures/)
 Rscript R/06_tabelas.R       # tabelas e números da nota (nota/tabelas/, nota/numeros.tex)
-Rscript R/07_equacoes.R      # opcional: imagens das equações (comunidade/equacoes/)
-Rscript R/08_comunidade.R    # texto para a comunidade (comunidade/texto_comunidade.md)
+Rscript R/07_mapa.R          # opcional: Figura 1 da nota em imagem (comunidade/figuras/)
+Rscript R/08_comunidade.R    # texto para a comunidade, com as figuras (comunidade/)
 cd nota && latexmk -xelatex main.tex
 ```
 

@@ -83,6 +83,23 @@ Em 2030, cada real de gasto extra gera R\$ \N{Rec1} de receita e R\$ \N{Prim1} d
 
 O modelo é anual, vai de 2027 a 2036 e está em desvios do RPF. Ele acrescenta a reação da inflação e da Selic à demanda, o custo da dívida conforme a composição e a rolagem dela, um prêmio de risco que responde à dívida e ao primário do ano anterior e o capital público, que acumula o investimento e eleva o PIB potencial (Figura 1). A inflação acima da projetada corrói o valor real do limite de gasto, o que melhora o primário e tira demanda; suponho que o governo proteja o investimento extra. Mantenho 90\% e 70\% em todos os anos, sem a redução que a lei prevê se a meta de primário não for cumprida.
 
+Nas equações, taxas e proporções entram em fração. Na demanda, no capital, nos preços, na Selic e no prêmio, as variáveis são desvios em relação ao RPF:
+\begin{align}
+x_t &= \mu\Bigl(e_t - \frac{E_t}{Y_t}\Bigr) + h_t, & h_t &= \rho_h\,h_{t-1} - \sigma\bigl[\omega\,r_t + (1-\omega)\,r_{t-1}\bigr] - \sigma_s\,s_t, \label{eq:hiato}\\
+y_t &= x_t + \theta\,k_t, & k_t &= \frac{(1-\delta)\,k_{t-1} + \eta\,e_{t-1}}{1 + g^{\mathrm{RPF}}_t}, \\
+\pi_t &= a_\pi\,\pi_{t-1} + \kappa\,x_t + \kappa_q\,(q_t - q_{t-1}), & q_t &= -\delta_q\,i_t + \chi\,s_t, \\
+i_t &= \rho_i\,i_{t-1} + (1-\rho_i)\,\phi\,a_e\,\pi_t, & r_t &= i_t - a_e\,\pi_t, \\
+s_t &= \rho_s\,s_{t-1} + (1-\rho_s)\bigl(\psi_b\,\hat b_{t-1} - \psi_d\,\hat p_{t-1}\bigr). &&
+\end{align}
+O primário $p_t$ e a dívida $b_t$, em proporção do PIB, e o custo da dívida $j_t$ estão em nível, e o índice RPF marca o que vem da projeção do Tesouro:
+\begin{align}
+p_t &= \frac{p^{\mathrm{RPF}}_t\,Y_t + \lambda\,\Delta T_t - \Delta G_t + E_t}{Y_t\,(1 + y_t)}, & \Delta T_t &= \varepsilon\,y_t\,T_t, \quad E_t = \tfrac{1}{2}\,(\pi_t + \pi_{t-1})\,S_t, \\
+j_t &= j^{\mathrm{RPF}}_t + w_S\,i_t + w_P\,\pi_t + w_F\,f_t + w_R\,u_t, & f_t &= (1-\nu_F)\,f_{t-1} + \nu_F\,(i_t + s_t), \\
+& & u_t &= (1-\nu_R)\,u_{t-1} + \nu_R\,(r_t + s_t), \\
+b_t &= b_{t-1}\,\frac{1 + j_t}{\bigl(1 + \pi^{D}_t + \zeta\,\pi_t\bigr)\,(1 + g_t)} - p_t + \mathit{gap}_t, && \label{eq:divida}
+\end{align}
+em que $e_t$ é o gasto extra em proporção do PIB projetado pelo Tesouro e $\Delta G_t$, o mesmo gasto em reais; $Y_t$ e $T_t$ são o PIB e a receita projetados pelo Tesouro, em reais, e $S_t$, a despesa sujeita ao limite com a regra nova; $E_t$ é a perda real do limite com a inflação acima da projetada; $\pi^{D}_t$ é o deflator do PIB do RPF; $g_t$, o crescimento real do PIB, que inclui o PIB extra; e $\mathit{gap}_t$, a diferença, em cada ano, entre a dívida do RPF e a que a equação daria com os números do próprio RPF, igual em todos os cenários. O chapéu marca o desvio em relação ao RPF. Essas são as equações do cenário central; as variantes de sensibilidade desligam partes delas. Com $\mu = 2{,}4$ e os blocos novos desligados, as equações (\ref{eq:hiato}) a (\ref{eq:divida}) são a conta da nota.
+
 \begin{figure}[tbp]
 \centering
 \resizebox{\linewidth}{!}{%
@@ -120,7 +137,7 @@ O modelo é anual, vai de 2027 a 2036 e está em desvios do RPF. Ele acrescenta 
 \draw[anovo] (selic.west) -- ++(-1.0,0) |- node[lab, pos=0.25, left] {$\sigma$} ($(hiato.east)+(0,-0.3)$);
 \draw[anovo] (gasto) -- node[lab, left] {$\eta$} (cap);
 \draw[anovo] (cap) -- node[lab, above] {$\theta$} (pib);
-\draw[anovo] (infl.north) -- ++(0,0.7) -| node[lab, pos=0.25, above] {erosão do limite: gasto real e primário} (gasto.north);
+\draw[anovo] (infl.north) -- ++(0,0.7) -| node[lab, pos=0.25, above] {erosão do limite} (hiato.north);
 \draw[anovo] ($(infl.west)+(0,-0.3)$) -- ++(-0.6,0) |- ($(div.north)+(0.9,0.55)$) coordinate (d2) -- ($(div.north)+(0.9,0)$);
 \node[lab, above] at ($(d2)+(0.6,0)$) {deflator};
 \draw[anovo] (selic) -- node[lab, right] {$w_S$} (custo);
@@ -132,7 +149,7 @@ O modelo é anual, vai de 2027 a 2036 e está em desvios do RPF. Ele acrescenta 
 \draw[anovo] (cambio.north) |- node[lab, pos=0.3, right] {$\kappa_q$} ($(infl.east)+(0,0.2)$);
 \end{tikzpicture}}
 \caption{\textbf{Figura 1.} O modelo novo: a conta da nota e os blocos acrescentados}
-\nota{Nota: em cinza, as ligações da conta da nota; em azul, os blocos e as ligações que o modelo novo acrescenta. Ao lado de cada seta, o parâmetro que a governa. Ligações omitidas no desenho: a inflação também entra no custo da dívida pela parte atrelada a índices de preços ($w_P$), e o prêmio de risco reduz a demanda ($\sigma_s$).\\
+\nota{Nota: em cinza, as ligações da conta da nota; em azul, os blocos e as ligações que o modelo novo acrescenta. Ligações omitidas no desenho: a erosão do limite também melhora o primário, a inflação também entra no custo da dívida pela parte atrelada a índices de preços ($w_P$), e o prêmio de risco reduz a demanda ($\sigma_s$).\\
 Fonte: elaboração própria, adaptado de Brenck, Klein e Stumm (2026), para a conta da nota, e do modelo agregado do Banco Central (BCB, 2024), para os blocos de inflação, Selic e câmbio.}
 \end{figure}
 
@@ -142,7 +159,7 @@ Reproduzi a conta com o anexo do RPF 2026/1 (Tesouro Nacional, 2026a): nas \N{Re
 \centering
 \includegraphics[width=0.74\linewidth]{fig_aninhamento.png}
 \caption{\textbf{Figura 2.} A conta da nota como caso particular do modelo novo, teto de 4\%, 2026--2030}
-\nota{Nota: Publicado na nota: Cenário 2 da NPE 93; 2030 das tabelas, 2027 a 2029 lidos dos gráficos (precisão de 0,01 a 0,02 ponto). Modelo novo com os parâmetros da nota: multiplicador 2,4, juros e inflação do RPF, sem prêmio de risco e sem capital público.\\
+\nota{Nota: Publicado na nota: Cenário 2 da NPE 93; 2030 das tabelas, 2027 a 2029 lidos dos gráficos (precisão de 0,01 a 0,02 ponto). Modelo novo com os parâmetros da nota: multiplicador 2,4, juros e inflação do RPF, sem prêmio de risco e sem efeito do capital público no PIB.\\
 Fonte: elaboração própria, com dados do RPF 2026/1 (Tesouro Nacional, 2026a) e de Brenck, Klein e Stumm (2026).}
 \end{figure}
 
